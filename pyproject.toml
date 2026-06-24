@@ -1,0 +1,20 @@
+[build-system]
+requires = ["setuptools>=64", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "metagen-domain"
+version = "0.1.0"
+description = "Metamaterials domain pack: metaDSL compile + kernel runner + copilot tools/scorers/prompt, registered as a Domain for the generic machinery."
+requires-python = ">=3.10"
+# Release deps. In the dev workspace these are satisfied via editable installs
+# (dsl-*-core) and PYTHONPATH (the runtime build dirs), so install with
+# `pip install -e --no-deps` here; the runtime is pulled for real on release.
+dependencies = [
+    "dsl-copilot-core>=0.1.0",
+    "dsl-eval-core>=0.1.0",
+    "metagen-dsl[native]>=0.1.0",   # → metagen-kernel + metagen-simulator
+]
+
+[tool.setuptools.packages.find]
+include = ["metagen_domain*"]
